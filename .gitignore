@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.key
+*.pem
+secrets/
+runtime/
+http/
+logs/
+runs/
+reference/**/vendor/sac_upstream/
+reference/**/vendor/BPD/
+reference/**/vendor/freemad_selected/

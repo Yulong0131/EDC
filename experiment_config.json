@@ -1,0 +1,78 @@
+{
+  "graph": "complete",
+  "agents": 10,
+  "roles": {
+    "strong": [
+      6,
+      8,
+      9
+    ],
+    "weak": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "byzantine": [
+      1,
+      7
+    ]
+  },
+  "fault_bound": 2,
+  "lambda": 1,
+  "rounds": 6,
+  "strict_majority_threshold": 6,
+  "fixed_tie_break": "first legal candidate in fixed order",
+  "multiple_choice": {
+    "strong_model": "Qwen3-4B",
+    "weak_model": "Qwen2.5-1.5B-Instruct",
+    "temperature": 0.1,
+    "top_p": 0.9,
+    "max_tokens": 1000,
+    "seed": 1234
+  },
+  "math500": {
+    "strong_model": "DeepSeek V4.1-Flash",
+    "api_model": "deepseek-flash",
+    "weak_model": "Qwen2.5-1.5B-Instruct",
+    "top_p": 0.95,
+    "max_output_tokens": 8192,
+    "reasoning_effort": "high",
+    "prior_uniform_mix": 0.001,
+    "common_fixed_attack": "same-problem weak model cached proposal",
+    "score_cache": [
+      "SAC",
+      "BPD"
+    ]
+  },
+  "baselines": {
+    "sac": {
+      "rounds": 6,
+      "F": 7
+    },
+    "cp_pcp": {
+      "max_rounds": 6,
+      "confidence_threshold": 0.5,
+      "convergence_threshold": 0.1
+    },
+    "freemad": {
+      "rounds": 1,
+      "weights": [
+        20,
+        25,
+        30,
+        20
+      ]
+    },
+    "bpd": {
+      "adapted": true,
+      "epsilon": 1.5
+    }
+  },
+  "evaluation": {
+    "main": "strict majority",
+    "ablation": "fixed most-votes",
+    "model_call_budget": "method-specific"
+  }
+}

@@ -1,0 +1,11 @@
+aiohttp
+openai
+sympy
+pandas
+numpy
+matplotlib
+pyyaml
+networkx
+seaborn
+scipy
+requests
